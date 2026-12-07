@@ -1,0 +1,20 @@
+manifestVersion: 1
+id: hyperbox-tiller
+name: "HyperCycle Tiller"
+tagline: "Run a HyperCycle tiller on your own hardware"
+icon: https://static.wixstatic.com/media/df9bf0_09086680f4f848078f1c0831b4266795~mv2.png/v1/fill/w_256,h_256,al_c,q_85,enc_auto/hc%20(1)%20(DONE).png
+category: ai
+version: "0.2.38"
+port: 12700
+web:
+  service: tiller
+  port: 12700
+description: >-
+  Runs a HyperCycle tiller so an always-on machine in your data center does
+  the tilling work for your node factory, on your own hardware. Built-in
+  expiry reminder warns 3 days before a slot expires; phone pings optional
+  and free.
+developer: "HyperCycle"
+website: https://hypercycle.ai
+repo: https://hub.docker.com/r/hypercycle/hyperbox-tiller
+submitter: "AdgasHPEC"
