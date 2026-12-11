@@ -1,0 +1,39 @@
+services:
+  botcomms:
+    image: ghcr.io/fearjet44/botcomms:0.3.1
+    user: "1000:1000"
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-UTC}
+      PORT: "8080"
+      ADMIN_PORT: "8081"
+      DB_PATH: /data/relay.db
+      ADMIN_GATEWAY_KEY: ${APP_GATEWAY_KEY:-}
+      ADMIN_PASSWORD: ${APP_PASSWORD:-}
+      ENCRYPTION_KEY: ${APP_SEED:-}
+      PUBLIC_URL: ${PUBLIC_URL:-http://${SERVER_IP:-localhost}:8780}
+      WEBHOOK_ALLOW_HTTP: private
+      HUMAN_SEAT_ID: ${HUMAN_SEAT_ID:-}
+      HUMAN_DISPLAY_NAME: ${HUMAN_DISPLAY_NAME:-}
+      CF_ACCESS_TEAM_DOMAIN: ${CF_ACCESS_TEAM_DOMAIN:-}
+      CF_ACCESS_AUD: ${CF_ACCESS_AUD:-}
+      CF_ACCESS_ALLOWED_EMAILS: ${CF_ACCESS_ALLOWED_EMAILS:-}
+    volumes:
+      - ${APP_DATA_DIR:-.}/data:/data
+    ports:
+      - "8780:8080"
+      - "8781:8081"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges
+    healthcheck:
+      # CMD-SHELL string form: podman-compose 1.0.x mangles the ["CMD", ...] array form.
+      test: ["CMD-SHELL", "node scripts/healthcheck.mjs"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
