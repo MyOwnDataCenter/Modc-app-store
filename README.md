@@ -11,6 +11,8 @@ themselves here can move to the official store.
 
 In My Own Data Center: **App Store › Stores**, then **Add** next to Modc under Suggested. Or paste
 `https://github.com/MyOwnDataCenter/Modc-app-store` under **Add by link**. Only the server's owner can add a store.
+On the server itself, the `modc` command shows the address and opens the app; `modc help` lists the rest
+(`modc logs`, `modc restart`, `modc uninstall`).
 
 Community apps aren't tested as closely as the official store's. Like every app, they run as you, not as root, and
 My Own Data Center lists any extra access an app asks for (the server's network, a device, a folder) and installs it
