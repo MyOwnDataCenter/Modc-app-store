@@ -1,0 +1,27 @@
+manifestVersion: 1
+id: iphone-unpack
+name: "iPhone Unpack"
+tagline: "Turn an iPhone backup into ordinary folders"
+icon: https://raw.githubusercontent.com/caniskeceli-svg/iphone-unpack/main/icon.png
+category: files
+version: "0.1.0"
+port: 8480
+web:
+  service: web
+  port: 8480
+description: >-
+  Takes an iPhone or iPad backup and puts its photos, videos, WhatsApp files, voice memos and documents into your
+  Pictures and Documents folders. Works with encrypted and unencrypted backups made by Finder, iTunes or Apple Devices:
+  copy the backup folder into this app's "backups" folder.
+
+
+  On first start it asks where each kind of file should go and whether you want a second, checked copy of the backup.
+  A second run adds only new files. It never overwrites or deletes what it unpacked, and it never shows or saves messages.
+
+
+  If you open it by another name, such as a Tailscale name or your own domain, it answers that the name is not allowed.
+  Add that name to IPHONE_UNPACK_HOSTS in the app's settings file (docker-compose.yml), or use the server's IP address.
+developer: "caniskeceli-svg"
+website: https://github.com/caniskeceli-svg/iphone-unpack
+repo: https://github.com/caniskeceli-svg/iphone-unpack
+submitter: "caniskeceli-svg"

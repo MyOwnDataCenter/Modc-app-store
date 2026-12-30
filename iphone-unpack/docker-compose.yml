@@ -1,0 +1,21 @@
+services:
+  web:
+    image: ghcr.io/caniskeceli-svg/iphone-unpack:0.1.0
+    restart: unless-stopped
+    init: true
+    environment:
+      TZ: ${TZ}
+      PUID: ${PUID}
+      PGID: ${PGID}
+      USB: "0"
+      IPHONE_UNPACK_HOSTS: ${DEVICE_DOMAIN_NAME}
+      # What the setup page suggests; the person can change it there.
+      IPHONE_UNPACK_PHOTOS: pictures/iPhone
+      IPHONE_UNPACK_WHATSAPP: documents/WhatsApp
+      IPHONE_UNPACK_FILES: documents/iPhone
+    volumes:
+      - ${APP_DATA_DIR}/data:/data
+      - ${APP_DATA_DIR}/backups:/backups
+      - ${APP_DATA_DIR}/copies:/copy
+      - ${PICTURES_DIR}:/output/pictures
+      - ${DOCUMENTS_DIR}:/output/documents
