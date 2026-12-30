@@ -1,0 +1,49 @@
+# HyperCycle Tiller: official engine plus an optional expiry reminder.
+# Engine image: hypercycle/hyperbox-tiller:0.2.38, last published 2025-04-25.
+# The engine license is not stated on Docker Hub or in a public source repository.
+services:
+  tiller:
+    image: hypercycle/hyperbox-tiller:0.2.38@sha256:c976c27e5c774e70a6169e812c47755efe89efd834ff06c43807e3b816d3e21a
+    restart: unless-stopped
+    environment:
+      - PORT=12700
+      - MAX_TILLERS=8
+    volumes:
+      - ${APP_DATA_DIR}/data:/container_mount
+
+  tiller-reminder:
+    image: python:3.12.16-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
+    restart: unless-stopped
+    depends_on:
+      - tiller
+    command:
+      - sh
+      - -c
+      - |
+        if [ ! -f /reminder/tiller_reminder.py ]; then
+          echo "Tiller Reminder script is missing from the app folder."
+          exit 1
+        fi
+        until python3 -c "import urllib.request; urllib.request.urlopen('http://tiller:12700/list', timeout=5)"; do
+          echo "Waiting for the tiller slot page."
+          sleep 5
+        done
+        while true; do
+          python3 /reminder/tiller_reminder.py
+          status=$$?
+          if [ "$$status" -eq 2 ]; then
+            echo "Tiller Reminder could not read the slot list; retrying in 30 seconds."
+            sleep 30
+          else
+            sleep 43200
+          fi
+        done
+    environment:
+      - TZ=${TZ}
+      - TILLER_URL=http://tiller:12700/list
+      - TILLER_STATE_FILE=/state/state.json
+      - WARN_DAYS=${TILLER_REMINDER_WARN_DAYS:-3}
+      - NTFY_TOPIC=${TILLER_REMINDER_TOPIC:-}
+    volumes:
+      - ./reminder:/reminder:ro
+      - ${APP_DATA_DIR}/reminder-state:/state
