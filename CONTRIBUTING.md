@@ -109,9 +109,10 @@ aren't already used by the official store.
 2. In My Own Data Center (0.9.62 or newer), go to **App Store › Stores** and paste your branch's address under
    **Add by link**: `https://github.com/<you>/Modc-app-store/tree/<your-branch>`.
 3. Install the app, open it, and check that it starts and keeps its data after **Restart**. On the server itself,
-   `modc` shows the address and opens the app; `modc logs` shows recent logs.
-4. Uninstall it and remove that store again when you're done (**Stores › Remove**). On the server, `modc uninstall`
-   removes the app and keeps your data.
+   `modc` shows My Own Data Center's status and address, `modc open` opens the web app, and `modc logs` shows
+   recent logs.
+4. Uninstall the app from the Apps page, then remove that store again when you're done (**Stores › Remove**).
+   `modc uninstall` removes My Own Data Center itself, not an app, and keeps your data.
 
 Once your pull request is open, its own address works the same way.
 
