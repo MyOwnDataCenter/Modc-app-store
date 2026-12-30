@@ -2,7 +2,7 @@ manifestVersion: 1
 id: iphone-unpack
 name: "iPhone Unpack"
 tagline: "Turn an iPhone backup into ordinary folders"
-icon: https://raw.githubusercontent.com/caniskeceli-svg/iphone-unpack/main/icon.png
+icon: https://raw.githubusercontent.com/caniskeceli-svg/iphone-unpack/v0.1.0/icon.png
 category: files
 version: "0.1.0"
 port: 8480
@@ -10,17 +10,18 @@ web:
   service: web
   port: 8480
 description: >-
-  Takes an iPhone or iPad backup and puts its photos, videos, WhatsApp files, voice memos and documents into your
-  Pictures and Documents folders. Works with encrypted and unencrypted backups made by Finder, iTunes or Apple Devices:
-  copy the backup folder into this app's "backups" folder.
+  iPhone Unpack reads an iPhone or iPad backup made by Finder, iTunes or Apple Devices and copies its
+  photos, videos, WhatsApp files, voice memos and documents into your Pictures and Documents folders.
+  Encrypted and unencrypted backups both work. WhatsApp messages are never shown or saved.
 
+  Copy the backup folder (the one that contains Manifest.plist) into this app's backups folder, then
+  open the app from My Own Data Center. On first start it asks where each kind of file should go and
+  whether to keep a second, checked copy of the backup. A later run adds only new files and never
+  overwrites or deletes what it already unpacked.
 
-  On first start it asks where each kind of file should go and whether you want a second, checked copy of the backup.
-  A second run adds only new files. It never overwrites or deletes what it unpacked, and it never shows or saves messages.
-
-
-  If you open it by another name, such as a Tailscale name or your own domain, it answers that the name is not allowed.
-  Add that name to IPHONE_UNPACK_HOSTS in the app's settings file (docker-compose.yml), or use the server's IP address.
+  USB backup is left out of this listing: apps here run in rootless Podman, which usually cannot reach
+  the phone. Open the app from My Own Data Center, or by the server's IP address or its .local name.
+  A Tailscale or other custom name is refused by the app.
 developer: "caniskeceli-svg"
 website: https://github.com/caniskeceli-svg/iphone-unpack
 repo: https://github.com/caniskeceli-svg/iphone-unpack

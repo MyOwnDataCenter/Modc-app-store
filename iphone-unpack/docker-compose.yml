@@ -1,6 +1,6 @@
 services:
   web:
-    image: ghcr.io/caniskeceli-svg/iphone-unpack:0.1.0
+    image: ghcr.io/caniskeceli-svg/iphone-unpack:0.1.0@sha256:72f92359038810e777a75426021ff4907ee083046156dfe8cd473c72791695fd
     restart: unless-stopped
     init: true
     environment:
@@ -8,8 +8,9 @@ services:
       PUID: ${PUID}
       PGID: ${PGID}
       USB: "0"
+      # IP addresses and .local names are already allowed. Add a Tailscale or custom
+      # name here only if you open the page that way (comma-separated).
       IPHONE_UNPACK_HOSTS: ${DEVICE_DOMAIN_NAME}
-      # What the setup page suggests; the person can change it there.
       IPHONE_UNPACK_PHOTOS: pictures/iPhone
       IPHONE_UNPACK_WHATSAPP: documents/WhatsApp
       IPHONE_UNPACK_FILES: documents/iPhone
