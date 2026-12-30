@@ -1,0 +1,27 @@
+manifestVersion: 1
+id: hyperbox-tiller
+name: "HyperCycle Tiller"
+tagline: "Run a HyperCycle tiller on your own hardware"
+icon: https://static.wixstatic.com/media/df9bf0_09086680f4f848078f1c0831b4266795~mv2.png/v1/fill/w_256,h_256,al_c,q_85,enc_auto/hc%20(1)%20(DONE).png
+category: ai
+version: "0.2.38"
+port: 12700
+web:
+  service: tiller
+  port: 12700
+description: >-
+  Runs HyperCycle's tiller engine so this server can do tilling work for a node factory.
+  Open the app from My Own Data Center to see the slot page. Until slots are added, that page
+  shows an empty list.
+
+  A small reminder checks the engine's public slot list every 12 hours and writes a log note
+  three days before a slot expires. Optional phone pings go to ntfy.sh only if you set
+  TILLER_REMINDER_TOPIC. The reminder holds no keys and never sends money.
+
+  The engine image is HyperCycle's published hypercycle/hyperbox-tiller:0.2.38, last updated
+  on Docker Hub on 25 April 2025. HyperCycle does not publish a software license for that
+  image or its source.
+developer: "HyperCycle"
+website: https://hypercycle.ai
+repo: https://hub.docker.com/r/hypercycle/hyperbox-tiller
+submitter: "AdgasHPEC"
