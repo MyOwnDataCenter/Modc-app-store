@@ -1,0 +1,28 @@
+manifestVersion: 1
+id: iphone-unpack
+name: "iPhone Unpack"
+tagline: "Turn an iPhone backup into ordinary folders"
+icon: https://raw.githubusercontent.com/caniskeceli-svg/iphone-unpack/v0.1.0/icon.png
+category: files
+version: "0.1.0"
+port: 8480
+web:
+  service: web
+  port: 8480
+description: >-
+  iPhone Unpack reads an iPhone or iPad backup made by Finder, iTunes or Apple Devices and copies its
+  photos, videos, WhatsApp files, voice memos and documents into your Pictures and Documents folders.
+  Encrypted and unencrypted backups both work. WhatsApp messages are never shown or saved.
+
+  Copy the backup folder (the one that contains Manifest.plist) into this app's backups folder, then
+  open the app from My Own Data Center. On first start it asks where each kind of file should go and
+  whether to keep a second, checked copy of the backup. A later run adds only new files and never
+  overwrites or deletes what it already unpacked.
+
+  USB backup is left out of this listing: apps here run in rootless Podman, which usually cannot reach
+  the phone. Open the app from My Own Data Center, or by the server's IP address or its .local name.
+  A Tailscale or other custom name is refused by the app.
+developer: "caniskeceli-svg"
+website: https://github.com/caniskeceli-svg/iphone-unpack
+repo: https://github.com/caniskeceli-svg/iphone-unpack
+submitter: "caniskeceli-svg"
