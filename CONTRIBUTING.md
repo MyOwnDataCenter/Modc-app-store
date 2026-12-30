@@ -74,6 +74,7 @@ developer: "Someone"
 website: https://notes.example.com
 repo: https://github.com/someone/notes
 submitter: "your-github-name"
+license: MIT                   # the app's own license, such as MIT, Apache-2.0, or GPL-3.0
 # Optional:
 deterministicPassword: true    # show ${APP_PASSWORD} on the app's page
 defaultUsername: "admin"
@@ -92,6 +93,12 @@ install. That includes:
 * a folder outside `${APP_DATA_DIR}` and the person's own folders.
 
 Access to the container engine (`docker.sock`, `podman.sock`, `${DOCKER_SOCKET}`) isn't accepted here at all.
+
+### License
+
+The catalog's own files in this repository are under the [MIT License](LICENSE). Each app keeps its
+upstream license. A submission must declare that license in `omarchy-app.yml` as `license:`, using the
+app's SPDX identifier when it has one (`MIT`, `Apache-2.0`, `GPL-3.0-only`) or the license's usual name.
 
 ## 4. Check it
 

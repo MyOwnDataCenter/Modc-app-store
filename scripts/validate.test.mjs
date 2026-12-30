@@ -117,3 +117,21 @@ test('the id must match the folder', async () => {
 	assert.equal(r.code, 1)
 	assert.match(r.out, /must match/)
 })
+
+test('an omitted license is allowed', async () => {
+	const r = await check({notes: {compose: COMPOSE(), listing: LISTING('notes')}})
+	assert.equal(r.code, 0, r.out)
+})
+
+test('a declared license is accepted', async () => {
+	const r = await check({notes: {compose: COMPOSE(), listing: LISTING('notes', {extra: 'license: MIT\n'})}})
+	assert.equal(r.code, 0, r.out)
+})
+
+test('an empty or non-text license is refused', async () => {
+	for (const extra of ['license: ""\n', 'license: "   "\n', 'license: 1\n', 'license: true\n']) {
+		const r = await check({notes: {compose: COMPOSE(), listing: LISTING('notes', {extra})}})
+		assert.equal(r.code, 1, extra)
+		assert.match(r.out, /license/)
+	}
+})
