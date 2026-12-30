@@ -58,6 +58,13 @@ listing. Maintainers: see [REVIEWING.md](REVIEWING.md).
 If an app stops working, its image disappears, or a security problem is found, it's removed here. Servers keep
 running copies already installed. To report a problem with an app, [open an issue](https://github.com/MyOwnDataCenter/Modc-app-store/issues/new).
 
+## License
+
+The catalog's own files in this repository — the listings, scripts, and documentation — are under the
+[MIT License](LICENSE). Each app keeps its upstream license; listing it here does not relicense the app
+or its image. Submissions must declare the app's license in `omarchy-app.yml` (`license:`). See
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Who may change these guidelines
 
 Changes to this README, [CONTRIBUTING.md](CONTRIBUTING.md), [REVIEWING.md](REVIEWING.md), and the review

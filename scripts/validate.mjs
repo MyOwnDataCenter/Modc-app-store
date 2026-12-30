@@ -103,6 +103,8 @@ for (const app of apps) {
 
 		// ---- submission rules ----
 		for (const key of ['developer', 'website', 'repo', 'submitter']) if (!text(listing[key])) error(app, f, `${key} is missing (see CONTRIBUTING.md)`)
+		// license is optional so existing listings keep working; when present it must name the app's license.
+		if (listing.license !== undefined && !text(listing.license)) error(app, f, `license should be the app's license as text, such as MIT, not ${JSON.stringify(listing.license)}`)
 		for (const key of ['website', 'repo']) if (text(listing[key]) && !/^https:\/\//.test(listing[key])) error(app, f, `${key} should be an https:// address`)
 		if (text(listing.icon) && !/^https:\/\//.test(listing.icon)) error(app, f, 'icon should be an https:// address')
 		if (Number.isInteger(listing.port)) {
